@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy – Wakey</title>
+  <style>
+    :root {
+      --blue: #1a73e8;
+      --text: #1a1a2e;
+      --sub: #555;
+      --bg: #f8f9ff;
+      --card: #fff;
+      --border: #e0e4f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.7; font-size: 16px;
+    }
+    header {
+      background: linear-gradient(135deg, #1a73e8 0%, #6c47ff 100%);
+      color: #fff; padding: 48px 24px 40px; text-align: center;
+    }
+    header .icon {
+      font-size: 52px; margin-bottom: 12px; display: block;
+    }
+    header h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+    header p { font-size: 14px; opacity: .82; }
+    .lang-toggle {
+      display: flex; justify-content: center; gap: 8px;
+      padding: 18px 0 0; flex-wrap: wrap;
+    }
+    .lang-btn {
+      padding: 6px 18px; border-radius: 20px; border: 2px solid rgba(255,255,255,.5);
+      background: transparent; color: #fff; cursor: pointer; font-size: 13px;
+      transition: background .2s;
+    }
+    .lang-btn.active, .lang-btn:hover { background: rgba(255,255,255,.25); }
+    main {
+      max-width: 720px; margin: 0 auto; padding: 36px 20px 60px;
+    }
+    .card {
+      background: var(--card); border-radius: 16px; padding: 28px 28px 24px;
+      margin-bottom: 18px; border: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    }
+    .card h2 {
+      font-size: 17px; font-weight: 700; color: var(--blue);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .card h2 .emoji { font-size: 20px; }
+    .card p, .card li { font-size: 15px; color: #333; margin-bottom: 8px; }
+    .card ul { padding-left: 20px; }
+    .card ul li::marker { color: var(--blue); }
+    .highlight {
+      background: #f0f4ff; border-left: 4px solid var(--blue);
+      border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0;
+      font-size: 14px; color: #333;
+    }
+    .updated {
+      text-align: center; color: var(--sub); font-size: 13px; padding-top: 12px;
+    }
+    footer {
+      text-align: center; padding: 24px; color: var(--sub); font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+    [lang-content]:not(.active-lang) { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="icon">📍</span>
+  <h1>Wakey – Location Alarm</h1>
+  <p>Privacy Policy</p>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('ko')">한국어</button>
+    <button class="lang-btn" onclick="setLang('en')">English</button>
+    <button class="lang-btn" onclick="setLang('ja')">日本語</button>
+    <button class="lang-btn" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── KOREAN ── -->
+  <div lang-content="ko" class="active-lang">
+
+    <div class="card">
+      <h2><span class="emoji">📋</span>개요</h2>
+      <p>Wakey("앱")는 동언 Lee("개발자")가 개발한 위치 기반 알람 앱입니다. 본 개인정보처리방침은 앱 사용 시 정보가 어떻게 처리되는지 설명합니다.</p>
+      <div class="highlight">핵심 요약: Wakey는 <strong>개인 데이터를 외부 서버에 전송하거나 제3자와 공유하지 않습니다.</strong> 모든 처리는 기기 내에서 이루어집니다.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">📍</span>위치 정보</h2>
+      <p>앱의 핵심 기능을 제공하기 위해 위치 정보를 사용합니다.</p>
+      <ul>
+        <li><strong>사용 목적:</strong> 등록한 지점에 도착하거나 출발할 때 알람 발생</li>
+        <li><strong>처리 방식:</strong> 기기의 Core Location 프레임워크를 통해 로컬에서만 처리</li>
+        <li><strong>저장 위치:</strong> 기기 내부 (외부 서버 전송 없음)</li>
+        <li><strong>권한:</strong> "항상 허용" 권한이 필요하며, 백그라운드 위치 감지에 사용됩니다</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🔔</span>알림 정보</h2>
+      <p>위치 이벤트 발생 시 알림을 전송하기 위해 알림 권한을 사용합니다. 알림 내용(장소명, 메시지)은 기기 내에서만 생성되며 외부에 전송되지 않습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">💾</span>데이터 저장</h2>
+      <ul>
+        <li>등록한 장소 정보(이름, 좌표, 반경)는 기기 내 UserDefaults에 저장됩니다.</li>
+        <li>앱 설정(알람 옵션 등)은 기기 내 UserDefaults에 저장됩니다.</li>
+        <li>외부 데이터베이스나 클라우드 서비스를 사용하지 않습니다.</li>
+        <li>앱 삭제 시 모든 데이터가 기기에서 삭제됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">💳</span>결제 정보</h2>
+      <p>Pro 업그레이드 결제는 Apple의 In-App Purchase를 통해 처리됩니다. 결제 정보는 Apple이 관리하며, 개발자는 결제 세부 정보에 접근할 수 없습니다. Apple의 개인정보처리방침이 적용됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🚫</span>제3자 공유 없음</h2>
+      <ul>
+        <li>광고 네트워크, 분석 도구, 소셜 미디어 SDK를 포함하지 않습니다.</li>
+        <li>어떠한 개인 데이터도 제3자와 공유하거나 판매하지 않습니다.</li>
+        <li>사용 통계를 수집하지 않습니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">👶</span>아동 개인정보</h2>
+      <p>본 앱은 13세 미만 아동을 대상으로 하지 않으며, 아동으로부터 의도적으로 개인정보를 수집하지 않습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">✉️</span>문의</h2>
+      <p>개인정보 관련 문의사항이 있으시면 아래로 연락해 주세요.</p>
+      <p>이메일: <a href="mailto:legendart@gmail.com">legendart@gmail.com</a></p>
+    </div>
+
+    <p class="updated">최종 업데이트: 2026년 5월</p>
+  </div>
+
+  <!-- ── ENGLISH ── -->
+  <div lang-content="en">
+
+    <div class="card">
+      <h2><span class="emoji">📋</span>Overview</h2>
+      <p>Wakey ("App") is a location-based alarm app developed by Dongeon Lee ("Developer"). This Privacy Policy explains how information is handled when you use the App.</p>
+      <div class="highlight">Key summary: Wakey <strong>does not transmit personal data to external servers or share it with third parties.</strong> All processing happens entirely on your device.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">📍</span>Location Data</h2>
+      <p>We use location data to provide the core functionality of the App.</p>
+      <ul>
+        <li><strong>Purpose:</strong> Trigger alarms when you arrive at or depart from saved places</li>
+        <li><strong>Processing:</strong> Handled locally via the device's Core Location framework</li>
+        <li><strong>Storage:</strong> On-device only — never sent to external servers</li>
+        <li><strong>Permission:</strong> "Always" location access is required for background geofencing</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🔔</span>Notifications</h2>
+      <p>We use notification permissions to deliver alarms when location events occur. Notification content (place name, message) is generated on-device and never transmitted externally.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">💾</span>Data Storage</h2>
+      <ul>
+        <li>Saved place data (name, coordinates, radius) is stored in on-device UserDefaults.</li>
+        <li>App settings (alarm options, etc.) are stored in on-device UserDefaults.</li>
+        <li>No external databases or cloud services are used.</li>
+        <li>Uninstalling the app removes all data from your device.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">💳</span>Purchases</h2>
+      <p>Pro upgrade purchases are processed through Apple's In-App Purchase system. Payment information is managed by Apple, and the developer has no access to payment details. Apple's Privacy Policy applies to all transactions.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🚫</span>No Third-Party Sharing</h2>
+      <ul>
+        <li>The App contains no advertising networks, analytics SDKs, or social media integrations.</li>
+        <li>No personal data is shared with or sold to any third party.</li>
+        <li>No usage statistics are collected.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">👶</span>Children's Privacy</h2>
+      <p>This App is not directed at children under 13 and does not knowingly collect personal information from children.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">✉️</span>Contact</h2>
+      <p>For privacy-related questions, please contact:</p>
+      <p>Email: <a href="mailto:legendart@gmail.com">legendart@gmail.com</a></p>
+    </div>
+
+    <p class="updated">Last updated: May 2026</p>
+  </div>
+
+  <!-- ── JAPANESE ── -->
+  <div lang-content="ja">
+
+    <div class="card">
+      <h2><span class="emoji">📋</span>概要</h2>
+      <p>Wakey（「アプリ」）は、Dongeon Lee（「開発者」）が開発した位置情報ベースのアラームアプリです。本プライバシーポリシーは、アプリ使用時の情報の取り扱いについて説明します。</p>
+      <div class="highlight">要約: Wakeyは<strong>個人データを外部サーバーに送信したり、第三者と共有したりしません。</strong>すべての処理はデバイス内で行われます。</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">📍</span>位置情報</h2>
+      <ul>
+        <li><strong>目的:</strong> 登録した場所への到着・出発時にアラームを発動</li>
+        <li><strong>処理:</strong> デバイスのCore Locationフレームワークでローカル処理</li>
+        <li><strong>保存:</strong> デバイス内のみ（外部送信なし）</li>
+        <li><strong>権限:</strong> バックグラウンドのジオフェンシングに「常に許可」が必要</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🚫</span>第三者との共有なし</h2>
+      <p>広告ネットワーク・分析SDK・ソーシャルメディア連携は一切含まれていません。個人データの第三者への共有・販売は行いません。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">✉️</span>お問い合わせ</h2>
+      <p>Email: <a href="mailto:legendart@gmail.com">legendart@gmail.com</a></p>
+    </div>
+
+    <p class="updated">最終更新: 2026年5月</p>
+  </div>
+
+  <!-- ── CHINESE ── -->
+  <div lang-content="zh">
+
+    <div class="card">
+      <h2><span class="emoji">📋</span>概述</h2>
+      <p>Wakey（"应用"）是由 Dongeon Lee（"开发者"）开发的基于位置的闹钟应用。本隐私政策说明使用应用时信息的处理方式。</p>
+      <div class="highlight">核心摘要：Wakey <strong>不会将个人数据传输到外部服务器或与第三方共享。</strong>所有处理均在设备本地完成。</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">📍</span>位置信息</h2>
+      <ul>
+        <li><strong>用途：</strong>在您到达或离开已保存地点时触发闹钟</li>
+        <li><strong>处理方式：</strong>通过设备的 Core Location 框架在本地处理</li>
+        <li><strong>存储：</strong>仅存储在设备上，不发送至外部服务器</li>
+        <li><strong>权限：</strong>后台地理围栏需要"始终"位置权限</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">🚫</span>不与第三方共享</h2>
+      <p>应用不包含广告网络、分析 SDK 或社交媒体集成。不会向任何第三方共享或出售个人数据。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="emoji">✉️</span>联系方式</h2>
+      <p>Email: <a href="mailto:legendart@gmail.com">legendart@gmail.com</a></p>
+    </div>
+
+    <p class="updated">最后更新：2026年5月</p>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 Dongeon Lee · <a href="mailto:legendart@gmail.com">legendart@gmail.com</a></p>
+</footer>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('[lang-content]').forEach(el => {
+    el.classList.toggle('active-lang', el.getAttribute('lang-content') === lang);
+  });
+  document.querySelectorAll('.lang-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', ['ko','en','ja','zh'][i] === lang);
+  });
+}
+</script>
+</body>
+</html>
